@@ -1,0 +1,5 @@
+torch
+transformers
+flask
+numpy
+# TODO: replace with exact versions from `pip freeze` before submitting

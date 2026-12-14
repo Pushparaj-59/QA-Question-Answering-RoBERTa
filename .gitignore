@@ -1,0 +1,4 @@
+model/
+model.zip
+__pycache__/
+.venv/
