@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ask your document</title>
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:.5rem}
+textarea{height:12rem}mark{background:#ffe066;padding:0 2px}.err{background:#fde8e8;padding:.7rem;border-radius:6px}
+.box{border:1px solid #ccc;border-radius:8px;padding:1rem;margin-top:1rem;white-space:pre-wrap}.small{color:#555;font-size:.85rem}</style></head><body>
+<h1>Ask your document</h1>
+<form method="post" enctype="multipart/form-data">
+<p><label>Document (paste text)<textarea name="document">{{ document }}</textarea></label></p>
+<p><label>…or upload a .txt file <input type="file" name="file"></label></p>
+<p><label>Question<input type="text" name="question" value="{{ question }}"></label></p>
+<button>Find answer</button></form>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if result %}<div class="box">
+{% if result.no_answer %}<b>No answer found in this document.</b><br>
+<span class="small">The model scored “no answer” higher than any passage (answer-vs-no-answer score {{ "%.0f"|format(result.confidence*100) }}%, below your threshold).</span>
+{% else %}<b>Answer: {{ result.answer }}</b><br>
+<span class="small">Confidence {{ "%.0f"|format(result.confidence*100) }}% · {{ result.windows }} window(s) · {{ result.seconds }} s</span>
+<div style="margin-top:.8rem">{{ result.before }}<mark>{{ result.hit }}</mark>{{ result.after }}</div>{% endif %}</div>{% endif %}
+<p class="small">What this is for: it finds a short span of text <i>copied from your document</i> that may answer your question, or says it cannot.
+It can be wrong, and “confidence” is a model score, not a calibrated probability. It does not know facts outside your text. Do not use it for medical, legal or financial decisions.</p>
+</body></html>
